@@ -1,0 +1,57 @@
+name: Build cross-platform release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            script: build:win
+          - os: macos-latest
+            script: build:mac
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run ${{ matrix.script }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ matrix.os }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.zip
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+      - name: Publish v1.1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create v1.1.0 release-files/* --target "${{ github.sha }}" --title "Wi-Fi Dashboard 1.1.0 for Windows and macOS" --notes-file - <<'EOF'
+          Cross-platform Wi-Fi Dashboard with interactive themes, traffic history and an in-app Cloudflare speed test.
+
+          Windows: download the Windows x64 ZIP, extract it and open Wi-Fi Dashboard.exe.
+          macOS: download the Universal DMG, open it and copy the app to Applications. Supports Intel and Apple silicon builds.
+
+          Some Wi-Fi details may be unavailable on macOS. Builds are not notarized or publisher-signed. Test results depend on the route to Cloudflare.
+
+          Built with OpenAI Codex.
+          EOF
