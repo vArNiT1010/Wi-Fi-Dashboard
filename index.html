@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <title>Wi-Fi Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="icon.png" alt=""><div><h1>Wi-Fi Dashboard</h1><p>Connection insights</p></div></div>
+    <label class="theme">Theme <select id="theme"><option value="ocean">Ocean</option><option value="violet">Violet</option><option value="daylight">Daylight</option><option value="sunset">Sunset</option></select></label>
+  </header>
+  <main>
+    <section class="section-head"><div><span class="eyebrow">LIVE MONITOR</span><h2>Connection overview</h2></div><button id="pause" class="subtle">Pause monitor</button></section>
+    <div class="metrics">
+      <article><span>Signal</span><strong id="signal">—</strong><small>Wi-Fi quality</small></article>
+      <article><span>Band</span><strong id="band">—</strong><small>Wi-Fi frequency</small></article>
+      <article><span>Receive link</span><strong id="rxlink">—</strong><small>Local link rate</small></article>
+      <article><span>Transmit link</span><strong id="txlink">—</strong><small>Local link rate</small></article>
+    </div>
+    <section class="chart-panel">
+      <div class="chart-head"><h3>Traffic history</h3><div class="legend"><span>● Receiving</span><span>● Sending</span></div></div>
+      <canvas id="chart" aria-label="Recent traffic graph"></canvas>
+      <div class="chart-foot"><span id="traffic">Waiting for counters</span><span id="adapter">Checking connection</span></div>
+    </section>
+    <section class="test-panel">
+      <div class="test-intro"><span class="eyebrow">INTERNET SPEED</span><h2>Speed test</h2><p>Measure your connection to Cloudflare. A full test transfers about 26 MB.</p></div>
+      <button id="start" class="primary">Start speed test</button>
+      <button id="cancel" class="subtle" hidden>Cancel</button>
+      <div class="results">
+        <div><span>Download</span><strong id="download">—</strong></div>
+        <div><span>Upload</span><strong id="upload">—</strong></div>
+        <div><span>Latency</span><strong id="latency">—</strong></div>
+      </div>
+      <progress id="progress" value="0" max="100"></progress>
+      <p id="stage" role="status">Ready to test.</p>
+    </section>
+    <section class="tips"><span class="eyebrow">PERFORMANCE</span><h3>Connection tips</h3><p id="tip">Checking your connection.</p>
+      <label>Plan speed <input id="plan" type="number" min="1" max="100000" value="50"> Mbps</label><p id="comparison"></p>
+    </section>
+  </main>
+  <footer>Built with OpenAI Codex · Local metrics stay on your device · Speed tests contact Cloudflare only when started.</footer>
+  <script src="renderer.js"></script>
+</body>
+</html>

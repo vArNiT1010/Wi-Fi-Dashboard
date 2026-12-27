@@ -1,0 +1,28 @@
+{
+  "name": "wifi-dashboard-desktop",
+  "version": "1.1.0",
+  "description": "Interactive cross-platform Wi-Fi dashboard and internet speed test",
+  "author": "Built with OpenAI Codex",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "postinstall": "node node_modules/electron/install.js",
+    "start": "electron .",
+    "test": "node --test test.cjs",
+    "build:win": "electron-builder --win zip --x64",
+    "build:mac": "electron-builder --mac dmg zip --universal"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.wifidashboard.desktop",
+    "productName": "Wi-Fi Dashboard",
+    "compression": "store",
+    "files": ["main.cjs", "preload.cjs", "metrics.cjs", "test-engine.cjs", "index.html", "renderer.js", "style.css", "icon.png"],
+    "directories": { "output": "dist" },
+    "win": { "target": ["zip"], "icon": "icon.png", "artifactName": "WiFi-Dashboard-${version}-Windows-${arch}.${ext}" },
+    "mac": { "target": ["dmg", "zip"], "icon": "icon.png", "category": "public.app-category.utilities", "artifactName": "WiFi-Dashboard-${version}-macOS-Universal.${ext}" }
+  }
+}
